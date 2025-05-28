@@ -1,4 +1,4 @@
-from sonar_lib import (
+from sonar_lib.sonar_lib import (
     MAX_SIGNALS, MAX_CONTACTS, g_last_max_confidence,
     generate_data, analyze, contact_type_to_string
 )
