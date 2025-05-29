@@ -14,10 +14,7 @@ logging.basicConfig(
 MAX_SIGNALS = 1000
 MAX_CONTACTS = 20
 
-CONTACT_TYPE_UNKNOWN = 0
-CONTACT_TYPE_ROCK = 1
-CONTACT_TYPE_VESSEL = 2
-CONTACT_TYPE_MARINE_LIFE = 3
+
 
 @dataclass
 class Contact:
@@ -89,13 +86,13 @@ def analyze(
 
                 # Type classification
                 if peak_strength > 80.0:
-                    contact_type = CONTACT_TYPE_ROCK
+                    contact_type = ContactType.ROCK
                 elif signature_width > 10:
-                    contact_type = CONTACT_TYPE_VESSEL
+                    contact_type = ContactType.VESSEL
                 elif peak_strength < 40.0 and signature_width < 5:
-                    contact_type = CONTACT_TYPE_MARINE_LIFE
+                    contact_type = ContactType.MARINE_LIFE
                 else:
-                    contact_type = CONTACT_TYPE_UNKNOWN
+                    contact_type = ContactType.UNKNOWN
 
                 logging.info(
                     f"Detected contact: type={contact_type_to_string(contact_type)}, "
@@ -147,12 +144,12 @@ def generate_data(
     logging.debug(f"Generated data with {num_contacts} contacts.")
     return output_data, output_angles
 
-def contact_type_to_string(type_: int) -> str:
-    if type_ == ContactType.CONTACT_TYPE_UNKNOWN:
+def contact_type_to_string(type_: ContactType) -> str:
+    if type_ == ContactType.UNKNOWN:
         return "Unknown"
-    elif type_ == ContactType.CONTACT_TYPE_ROCK:
+    elif type_ == ContactType.ROCK:
         return "Rock/Structure"
-    elif type_ == ContactType.CONTACT_TYPE_VESSEL:
+    elif type_ == ContactType.VESSEL:
         return "Vessel"
     elif type_ == ContactType.MARINE_LIFE:
         return "Marine Life"
