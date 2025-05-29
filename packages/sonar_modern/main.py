@@ -39,7 +39,11 @@ def main():
     data, bearing_angles = generate_data(num_data_points, 200)
     contacts = analyze(data, bearing_angles, MAX_CONTACTS)
 
-    
+    #in our original code, we were calling the global variable of g_max confidence. 
+    # This was creating false returns. We want, out of our list of contacts, to return the highest confidence,
+    # so we'll need a local variable for that.
+    max_confidence = max((c.confidence for c in contacts), default=0.0)
+  
 
     logging.info(f"Detected {len(contacts)} contacts:")
     logging.info("--------------------------------------------")
@@ -49,9 +53,9 @@ def main():
         logging.info(
             f"{idx:3d}: {contact.distance:7.1f} m | {contact.bearing:7.1f}° | "
             f"{contact.size:7.1f} m | {contact_type_to_string(contact.type)} "
-            f"({contact.confidence * 100:.0f}%)"
+            f"({contact.confidence * 100:.0f}%))"      
         )
-    logging.info(f"Highest confidence detection: {g_last_max_confidence * 100:.0f}%")
+    logging.info(f"Highest confidence detection: {max_confidence * 100:.0f}%")
 
 if __name__ == "__main__":
     main()

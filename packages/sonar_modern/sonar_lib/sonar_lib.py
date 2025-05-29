@@ -77,7 +77,7 @@ def analyze(
             filtered_data[i] = ping_data[i]
 
     # Reset confidence tracker
-    g_last_max_confidence = 0.0
+    # g_last_max_confidence = 0.0
 
     i = 0
     while i < data_points:
@@ -107,6 +107,7 @@ def analyze(
                 if confidence > g_last_max_confidence:
                     g_last_max_confidence = confidence
 
+                
                 # Type classification
                 if peak_strength > 80.0:
                     contact_type = ContactType.ROCK
@@ -119,7 +120,7 @@ def analyze(
 
                 logging.info(
                     f"Detected contact: type={contact_type_to_string(contact_type)}, "
-                    f"distance={distance:.2f}, size={size:.2f}, bearing={bearing:.2f}, confidence={confidence:.2f}"
+                    f"distance={distance:.2f}, size={size:.2f}, bearing={bearing:.2f}, confidence={confidence:.2f}, highest_confidence_to_point={g_last_max_confidence:.2f}"
                 )
 
                 contacts.append(Contact(
