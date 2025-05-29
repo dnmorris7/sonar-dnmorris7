@@ -1,0 +1,16 @@
+2025-05-28 21:07:02,814 [INFO] Detected contact: type=Unknown, distance=437.76, size=20.00, bearing=136.00, confidence=0.56
+2025-05-28 21:07:02,815 [INFO] Detected contact: type=Rock/Structure, distance=57.78, size=18.00, bearing=155.00, confidence=0.94
+2025-05-28 21:07:02,815 [INFO] Detected contact: type=Vessel, distance=485.42, size=22.00, bearing=177.00, confidence=0.51
+2025-05-28 21:07:02,815 [INFO] Detected contact: type=Vessel, distance=594.27, size=22.00, bearing=257.00, confidence=0.41
+2025-05-28 21:07:02,815 [INFO] Detected contact: type=Rock/Structure, distance=53.06, size=20.00, bearing=317.00, confidence=0.95
+2025-05-28 21:07:02,815 [INFO] Total contacts detected: 5
+2025-05-28 21:07:02,815 [INFO] Detected 5 contacts:
+2025-05-28 21:07:02,815 [INFO] --------------------------------------------
+2025-05-28 21:07:02,815 [INFO]   Distance (m) | Bearing | Size (m) | Type
+2025-05-28 21:07:02,815 [INFO] --------------------------------------------
+2025-05-28 21:07:02,815 [INFO]   1:   437.8 m |   136.0° |    20.0 m | Unknown (56%)
+2025-05-28 21:07:02,815 [INFO]   2:    57.8 m |   155.0° |    18.0 m | Rock/Structure (94%)
+2025-05-28 21:07:02,815 [INFO]   3:   485.4 m |   177.0° |    22.0 m | Vessel (51%)
+2025-05-28 21:07:02,815 [INFO]   4:   594.3 m |   257.0° |    22.0 m | Vessel (41%)
+2025-05-28 21:07:02,815 [INFO]   5:    53.1 m |   317.0° |    20.0 m | Rock/Structure (95%)
+2025-05-28 21:07:02,816 [INFO] Highest confidence detection: 0%

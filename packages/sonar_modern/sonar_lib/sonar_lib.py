@@ -1,6 +1,13 @@
+import logging
 import random
 from dataclasses import dataclass
 from typing import List
+
+# Configure logging
+logging.basicConfig(
+    level=logging.INFO,
+    format="%(asctime)s [%(levelname)s] %(message)s"
+)
 
 # Constants
 MAX_SIGNALS = 1000
@@ -37,14 +44,16 @@ def analyze(
     data_points = len(ping_data)
     filtered_data = [0.0] * data_points
     contacts: List[Contact] = []
-    
+
+    logging.debug(f"Starting analysis with {data_points} data points.")
+
     # Simple noise filtering with 3-point moving average
     for i in range(data_points):
         if 0 < i < data_points - 1:
             filtered_data[i] = (ping_data[i - 1] + ping_data[i] + ping_data[i + 1]) / 3.0
         else:
             filtered_data[i] = ping_data[i]
-    
+
     # Reset confidence tracker
     g_last_max_confidence = 0.0
 
@@ -86,6 +95,11 @@ def analyze(
                 else:
                     contact_type = CONTACT_TYPE_UNKNOWN
 
+                logging.info(
+                    f"Detected contact: type={contact_type_to_string(contact_type)}, "
+                    f"distance={distance:.2f}, size={size:.2f}, bearing={bearing:.2f}, confidence={confidence:.2f}"
+                )
+
                 contacts.append(Contact(
                     distance=distance,
                     size=size,
@@ -96,6 +110,7 @@ def analyze(
         else:
             i += 1
 
+    logging.info(f"Total contacts detected: {len(contacts)}")
     return contacts
 
 def generate_data(
@@ -114,6 +129,7 @@ def generate_data(
         output_angles[i] = (360.0 * i) / data_points
 
     if num_contacts > 10:
+        logging.warning(f"num_contacts ({num_contacts}) > 10, limiting to 10.")
         num_contacts = 10
 
     for _ in range(num_contacts):
@@ -126,6 +142,7 @@ def generate_data(
             falloff = 1.0 - (j * j) / float(contact_width * contact_width)
             output_data[idx] = contact_strength * falloff
 
+    logging.debug(f"Generated data with {num_contacts} contacts.")
     return output_data, output_angles
 
 def contact_type_to_string(type_: int) -> str:
@@ -138,4 +155,5 @@ def contact_type_to_string(type_: int) -> str:
     elif type_ == CONTACT_TYPE_MARINE_LIFE:
         return "Marine Life"
     else:
+        logging.error(f"Invalid contact type: {type_}")
         return "Invalid"

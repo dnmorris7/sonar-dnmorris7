@@ -1,22 +1,36 @@
+import logging
+import os
 from sonar_lib.sonar_lib import (
     MAX_SIGNALS, MAX_CONTACTS, g_last_max_confidence,
     generate_data, analyze, contact_type_to_string
 )
 
 def main():
+    os.makedirs("logs", exist_ok=True)  # Ensure the logs directory exists
+
+    logging.basicConfig(
+        level=logging.INFO,
+        format="%(asctime)s [%(levelname)s] %(message)s",
+        filename="logs/sonar.log",  # Log file path
+        filemode="w",           # Overwrite log file each run; use "a" to append
+        force=True  # Ensure the log file is created even if it already exists
+    )
+
     num_data_points = 360  # One per degree
     data, bearing_angles = generate_data(num_data_points, 5)
     contacts = analyze(data, bearing_angles, MAX_CONTACTS)
 
-    print(f"Detected {len(contacts)} contacts:")
-    print("--------------------------------------------")
-    print("  Distance (m) | Bearing | Size (m) | Type")
-    print("--------------------------------------------")
+    logging.info(f"Detected {len(contacts)} contacts:")
+    logging.info("--------------------------------------------")
+    logging.info("  Distance (m) | Bearing | Size (m) | Type")
+    logging.info("--------------------------------------------")
     for idx, contact in enumerate(contacts, 1):
-        print(f"{idx:3d}: {contact.distance:7.1f} m | {contact.bearing:7.1f}° | "
-              f"{contact.size:7.1f} m | {contact_type_to_string(contact.type)} "
-              f"({contact.confidence * 100:.0f}%)")
-    print(f"\nHighest confidence detection: {g_last_max_confidence * 100:.0f}%")
+        logging.info(
+            f"{idx:3d}: {contact.distance:7.1f} m | {contact.bearing:7.1f}° | "
+            f"{contact.size:7.1f} m | {contact_type_to_string(contact.type)} "
+            f"({contact.confidence * 100:.0f}%)"
+        )
+    logging.info(f"Highest confidence detection: {g_last_max_confidence * 100:.0f}%")
 
 if __name__ == "__main__":
     main()
