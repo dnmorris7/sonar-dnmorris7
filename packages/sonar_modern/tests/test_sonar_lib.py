@@ -1,12 +1,12 @@
 import pytest
 import sys
 import os
+
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
 
 from sonar_lib.sonar_lib import (
     analyze, generate_data, contact_type_to_string,
-    Contact, CONTACT_TYPE_ROCK, CONTACT_TYPE_VESSEL, CONTACT_TYPE_MARINE_LIFE, CONTACT_TYPE_UNKNOWN
-)
+    Contact, ContactType)
 
 @pytest.fixture
 def test_generate_data_shapes():
@@ -22,10 +22,10 @@ def test_analyze_detects_contacts():
     assert len(contacts) > 0
 
 def test_contact_type_to_string():
-    assert contact_type_to_string(CONTACT_TYPE_ROCK) == "Rock/Structure"
-    assert contact_type_to_string(CONTACT_TYPE_VESSEL) == "Vessel"
-    assert contact_type_to_string(CONTACT_TYPE_MARINE_LIFE) == "Marine Life"
-    assert contact_type_to_string(CONTACT_TYPE_UNKNOWN) == "Unknown"
+    assert contact_type_to_string(ContactType.ROCK) == "Rock/Structure"
+    assert contact_type_to_string(ContactType.VESSEL) == "Vessel"
+    assert contact_type_to_string(ContactType.MARINE_LIFE) == "Marine Life"
+    assert contact_type_to_string(ContactType.UNKNOWN) == "Unknown"
     assert contact_type_to_string(999) == "Invalid"
 
 def test_analyze_no_contacts_detected():

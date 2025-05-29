@@ -1,5 +1,6 @@
 import logging
 import random
+from .contact_type import ContactType
 from dataclasses import dataclass
 from typing import List
 
@@ -24,7 +25,8 @@ class Contact:
     size: float          # estimated size in meters
     bearing: float       # degrees (0-359)
     confidence: float    # 0.0 to 1.0
-    type: int            # 0=unknown, 1=rock, 2=vessel, 3=marine life
+    type: ContactType            # 0=unknown, 1=rock, 2=vessel, 3=marine life
+
 
 # Global configuration variables
 g_noise_threshold = 15
@@ -146,13 +148,13 @@ def generate_data(
     return output_data, output_angles
 
 def contact_type_to_string(type_: int) -> str:
-    if type_ == CONTACT_TYPE_UNKNOWN:
+    if type_ == ContactType.CONTACT_TYPE_UNKNOWN:
         return "Unknown"
-    elif type_ == CONTACT_TYPE_ROCK:
+    elif type_ == ContactType.CONTACT_TYPE_ROCK:
         return "Rock/Structure"
-    elif type_ == CONTACT_TYPE_VESSEL:
+    elif type_ == ContactType.CONTACT_TYPE_VESSEL:
         return "Vessel"
-    elif type_ == CONTACT_TYPE_MARINE_LIFE:
+    elif type_ == ContactType.MARINE_LIFE:
         return "Marine Life"
     else:
         logging.error(f"Invalid contact type: {type_}")
