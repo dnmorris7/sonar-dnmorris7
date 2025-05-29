@@ -36,7 +36,7 @@ def main():
     print(f"  DISTANCE_FACTOR  = {g_distance_factor}")
     print("-" * 40)
     num_data_points = 360  # One per degree
-    data, bearing_angles = generate_data(num_data_points, 5)
+    data, bearing_angles = generate_data(num_data_points, 200)
     contacts = analyze(data, bearing_angles, MAX_CONTACTS)
 
     

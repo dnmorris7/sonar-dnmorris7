@@ -135,6 +135,18 @@ def analyze(
     logging.info(f"Total contacts detected: {len(contacts)}")
     return contacts
 
+# This function is a stub for loading real sonar data, likely left for subclasses to connect
+# to a streaming API from the submarine's actual sensors. The details of which will depend on the 
+# specific hardware and software environment of the submarine model in which this library is used.
+def load_sonar_data(filepath: str) -> (List[float], List[float]):
+    """
+    Load real sonar data and bearing angles from a file or device.
+    Replace this stub with actual implementation.
+    """
+    # Example: read from CSV, device, etc.
+    raise NotImplementedError("Implement data loading from your real sonar source.")
+
+# This is for generating synthetic sonar data for testing purposes only
 def generate_data(
     data_points: int,
     num_contacts: int
