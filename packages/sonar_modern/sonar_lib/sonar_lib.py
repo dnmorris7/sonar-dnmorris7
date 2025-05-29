@@ -3,16 +3,39 @@ import random
 from .contact_type import ContactType
 from dataclasses import dataclass
 from typing import List
+import configparser
+import os
+
 
 # Configure logging
 logging.basicConfig(
     level=logging.INFO,
     format="%(asctime)s [%(levelname)s] %(message)s"
 )
+# Load configuration from config.ini if it exists, otherwise use defaults. 
+try:
+    _config = configparser.ConfigParser()
+    _config_path = os.path.join(os.path.dirname(__file__), '..', 'config', 'config.ini')
+    _config.read(_config_path)
+except configparser.MissingSectionHeaderError as e:
+    logging.warning(f"Config file error: {e}. Using default configuration values.")
+    _config['SETTING'] = {}  # Ensure we have a section to avoid further errors
 
+
+def get_config_int(key, default):
+    try:
+        return int(_config['SETTING'].get(key, default))
+    except (ValueError, KeyError):
+        return default
+    
+def get_config_float(key, default):
+    try:
+        return float(_config['SETTING'].get(key, default))
+    except (ValueError, KeyError):
+        return default
 # Constants
-MAX_SIGNALS = 1000
-MAX_CONTACTS = 20
+MAX_SIGNALS = get_config_int('MAX_SIGNALS', 1000)
+MAX_CONTACTS = get_config_int('MAX_CONTACTS', 20)
 
 
 
@@ -26,9 +49,9 @@ class Contact:
 
 
 # Global configuration variables
-g_noise_threshold = 15
-g_min_contact_size = 3
-g_distance_factor = 10.0
+g_noise_threshold = get_config_int('NOISE_THRESHOLD', 15)
+g_min_contact_size = get_config_int('MIN_CONTACT_SIZE', 3)
+g_distance_factor = get_config_float('DISTANCE_FACTOR', 10.0)
 g_last_max_confidence = 0.0
 
 def analyze(

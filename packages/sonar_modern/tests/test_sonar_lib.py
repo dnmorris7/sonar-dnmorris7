@@ -54,3 +54,20 @@ def test_generate_data_contact_strength_range():
     data, angles = generate_data(360, 2)
     assert all(0.0 <= d <= 100.0 for d in data)
     assert all(0.0 <= a < 360.0 for a in angles)
+
+def test_config_fallback_and_loading():
+    from sonar_lib import sonar_lib
+
+    # These should match your config.ini or the defaults in sonar_lib.py
+    assert isinstance(sonar_lib.MAX_SIGNALS, int)
+    assert isinstance(sonar_lib.MAX_CONTACTS, int)
+    assert isinstance(sonar_lib.g_noise_threshold, int)
+    assert isinstance(sonar_lib.g_min_contact_size, int)
+    assert isinstance(sonar_lib.g_distance_factor, float)
+
+    # Check that values are within expected ranges
+    assert 1 <= sonar_lib.MAX_SIGNALS <= 10000
+    assert 1 <= sonar_lib.MAX_CONTACTS <= 1000
+    assert 0 <= sonar_lib.g_noise_threshold <= 100
+    assert 1 <= sonar_lib.g_min_contact_size <= 100
+    assert 0.1 <= sonar_lib.g_distance_factor <= 100.0

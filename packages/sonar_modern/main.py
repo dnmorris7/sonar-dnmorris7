@@ -1,7 +1,7 @@
 import logging
 import os
 from sonar_lib.sonar_lib import (
-    MAX_SIGNALS, MAX_CONTACTS, g_last_max_confidence,
+    MAX_SIGNALS, MAX_CONTACTS, g_noise_threshold,g_min_contact_size, g_last_max_confidence,g_distance_factor,
     generate_data, analyze, contact_type_to_string
 )
 
@@ -16,9 +16,30 @@ def main():
         force=True  # Ensure the log file is created even if it already exists
     )
 
+    
+    # ASCII Art Banner
+    ascii_art = r"""
+   _____  ____  _   _    _    ____  
+  / ____|/ __ \| \ | |  / \  |  _ \ 
+ | (___ | |  | |  \| | / _ \ | |_) |
+  \___ \| |  | | . ` |/ ___ \|  _ < 
+  ____) | |__| | |\  /_/   \_\ |_) |
+ |_____/ \____/|_| \_(_)     (_)____/ 
+    SONAR Library
+    """
+    print(ascii_art)
+    print("Configuration:")
+    print(f"  MAX_SIGNALS      = {MAX_SIGNALS}")
+    print(f"  MAX_CONTACTS     = {MAX_CONTACTS}")
+    print(f"  NOISE_THRESHOLD  = {g_noise_threshold}")
+    print(f"  MIN_CONTACT_SIZE = {g_min_contact_size}")
+    print(f"  DISTANCE_FACTOR  = {g_distance_factor}")
+    print("-" * 40)
     num_data_points = 360  # One per degree
     data, bearing_angles = generate_data(num_data_points, 5)
     contacts = analyze(data, bearing_angles, MAX_CONTACTS)
+
+    
 
     logging.info(f"Detected {len(contacts)} contacts:")
     logging.info("--------------------------------------------")
