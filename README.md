@@ -58,7 +58,7 @@ Godspeed.
    At this point, we start implementing testing to secure our functionality. We think of edge cases, runtime errors, etc.
 
 3. **Make it “fast” and secure.**  
-   See if we can go beyond basic data types to specialized modules.
+   See if we can go beyond basic data types to specialized modules. Review for validation errors, secrets left behind, etc.
 
 ---
 
