@@ -47,7 +47,7 @@ Treat this as though it were an open-source package being built by you in public
 Godspeed.
 
 
-## Development Philosophy & Journey By David Morris
+## Development Journey & Philosophy By David Morris
 
 ### Overall Process
 
