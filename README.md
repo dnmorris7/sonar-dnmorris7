@@ -77,7 +77,7 @@ Godspeed.
    I decoupled configuration from the source code. While at it, I moved contact types to an ENUM in its own file, making it easy to extend beyond the initial four types.
 
 5. **Confidence Calculation Fix:**  
-   I noticed a runtime error with Highest Confidence detection, and resolved it by making `main` no longer rely on the global variable `g_last_max_confidence`.
+   I noticed a runtime error with Highest Confidence detection, and resolved it by making `main.py` no longer rely on the global variable `g_last_max_confidence`.
 
 6. **Readability Considerations:**  
    I considered enhancing readability by replacing formulas with lambda functions where applicable but ultimately decided against it, as it would not impact performance and could hinder debugging.
