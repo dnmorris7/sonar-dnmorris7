@@ -54,7 +54,7 @@ Godspeed.
 1. **Make it work.**  
    Just convert from one language to another. Even if it’s a bit janky, is it shippable now?
 
-2. **Make it “right” (and secure)**  
+2. **Make it “right” (and secure).**  
    At this point, we start implementing testing to secure our functionality. We think of edge cases, runtime errors, etc.
 
 3. **Make it “fast” (and secure).**  
