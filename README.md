@@ -89,11 +89,11 @@ Godspeed.
    I researched and adopted NumPy for array operations, as it is both faster than lists and a staple for advanced data science and analysis ([see this article](https://www.geeksforgeeks.org/python-lists-vs-numpy-arrays/)).
 
 9. **Data Validation:**  
-   I added tests for common data issues such as non-numeric data, invalid bearing angles, and non-numeric types. Even if data validation is handled elsewhere, it’s important for `analyze` to check as well—especially when dealing with legacy code.
+   I added tests for common data issues such as non-numeric data, invalid bearing angles, and non-numeric types. Even if data validation is handled elsewhere, it’s important for `analyze()` to check as well—especially when dealing with legacy code.
 
 ---
 
-With these enhancements completed, I felt that the codebase was in a more robust, exstenible, and maintainable state;ready for additional modernization and enhancement. At this point, questions of how real SONAR information is to be acquired would be the next step before I'd continue. 
+With these enhancements completed, I felt that the codebase was in a more robust, exstenible, and maintainable state; ready for additional modernization and enhancement. At this point, questions of how real SONAR information is to be acquired would be the next step before I'd continue. 
 
 I would also ask to consider how we wish to implement a user interface for visualization, how we intend to maintain a more persistent form of log storage (and what other systems would take interest in those logs), and other design considerations given that SONAR would call for continous data streaming, but I imagine this would take place in another service layer to be discussed with the team and product owners. 
 
