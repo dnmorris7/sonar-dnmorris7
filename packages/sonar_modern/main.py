@@ -13,7 +13,9 @@ def main():
         format="%(asctime)s [%(levelname)s] %(message)s",
         filename="logs/sonar.log",  # Log file path
         filemode="w",           # Overwrite log file each run; use "a" to append
-        force=True  # Ensure the log file is created even if it already exists
+        force=True,  # Ensure the log file is created even if it already exists
+        encoding="utf-8"  # Ensure proper encoding for log file
+    
     )
 
     

@@ -71,3 +71,23 @@ def test_config_fallback_and_loading():
     assert 0 <= sonar_lib.g_noise_threshold <= 100
     assert 1 <= sonar_lib.g_min_contact_size <= 100
     assert 0.1 <= sonar_lib.g_distance_factor <= 100.0
+
+def test_analyze_invalid_data_types():
+    # Non-numeric data
+    with pytest.raises(ValueError):
+        analyze(["a", "b", "c"], [0, 1, 2])
+
+def test_analyze_mismatched_lengths():
+    # Mismatched lengths
+    with pytest.raises(ValueError):
+        analyze([1.0, 2.0, 3.0], [0.0, 1.0])
+
+def test_analyze_negative_ping_data():
+    # Negative ping_data value
+    with pytest.raises(ValueError):
+        analyze([-1.0, 2.0, 3.0], [0.0, 1.0, 2.0])
+
+def test_analyze_invalid_bearing_angles():
+    # Out-of-range bearing angle
+    with pytest.raises(ValueError):
+        analyze([1.0, 2.0, 3.0], [0.0, 1.0, 400.0])

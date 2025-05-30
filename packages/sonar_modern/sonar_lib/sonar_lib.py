@@ -5,7 +5,7 @@ from dataclasses import dataclass
 from typing import List
 import configparser
 import os
-
+import numpy as np
 
 # Configure logging
 logging.basicConfig(
@@ -59,14 +59,46 @@ def analyze(
     bearing_angles: List[float],
     max_contacts: int = MAX_CONTACTS
 ) -> List[Contact]:
+    
+    """
+    Data Validation - Raise a ValueError if the input data is invalid.
+    """
+
+ # Data validation for numeric types and lengths
+    if not isinstance(ping_data, (list, np.ndarray)):
+        raise ValueError("ping_data must be a list or numpy array of floats.")
+    if not isinstance(bearing_angles, (list, np.ndarray)):
+        raise ValueError("bearing_angles must be a list or numpy array of floats.")
+    if len(ping_data) != len(bearing_angles):
+        raise ValueError("ping_data and bearing_angles must have the same length.")
+    if any(not isinstance(x, (int, float)) for x in ping_data):
+        raise ValueError("All elements in ping_data must be numbers.")
+    if any(not isinstance(x, (int, float)) for x in bearing_angles):
+        raise ValueError("All elements in bearing_angles must be numbers.")
+
+    #Value range checks
+    if any(x < 0 for x in ping_data):
+        raise ValueError("ping_data values must be non-negative.")
+    if any(not (0 <= x < 360) for x in bearing_angles):
+        raise ValueError("bearing_angles must be in [0, 360).")
+
+
+
     """
     Analyze ping data and return a list of detected contacts.
     """
     global g_last_max_confidence
     data_points = len(ping_data)
-    filtered_data = [0.0] * data_points
     contacts: List[Contact] = []
 
+     # Use NumPy for efficient moving average filtering
+    ping_data_np = np.array(ping_data)
+    # 3-point moving average, 'same' mode keeps array size
+    filtered_data = np.convolve(ping_data_np, np.ones(3)/3, mode='same')
+
+
+
+    
     logging.debug(f"Starting analysis with {data_points} data points.")
 
     # Simple noise filtering with 3-point moving average
