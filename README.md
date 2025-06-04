@@ -74,7 +74,7 @@ Godspeed.
    I replaced print statements with proper logging. These logs also keep timestamps for the system, which is a feature I’d like in a submarine’s black box.
 
 4. **Configuration & Enumerables:**  
-   I decoupled configuration from the source code. While at it, I moved contact types to an ENUM in its own file, making it easy to extend beyond the initial four types.
+   I decoupled configuration from the source code. While at it, I moved contact types to an ENUM in its own file, making it easy to extend beyond the initial four types. Configuration is all that is printed when initiailized. See the /logs/sonar.log file upon every run to see it at work. 
 
 5. **Confidence Calculation Fix:**  
    I noticed a runtime error with Highest Confidence detection, and resolved it by making `main.py` no longer rely on the global variable `g_last_max_confidence`.
